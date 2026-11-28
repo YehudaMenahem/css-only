@@ -19,6 +19,45 @@ test('homepage hero shows a chrome blob canvas without console errors', async ({
   expect(errors).toEqual([])
 })
 
+test('no-WebGL: no blob is rendered and hero layout stays reserved', async () => {
+  // WebGL can only be disabled with Chromium launch args, so use a dedicated browser.
+  const { chromium } = await import('@playwright/test')
+  const noWebgl = await chromium.launch({
+    args: ['--disable-webgl', '--disable-3d-apis'],
+  })
+  const page = await noWebgl.newPage({ viewport: { width: 1280, height: 800 } })
+
+  try {
+    await page.goto('http://localhost:3000/')
+
+    const blob = page.locator('.hero-blob')
+    const title = page.locator('.hero-title')
+    await expect(blob).toBeVisible()
+    await expect(title).toBeVisible()
+
+    // Client mount paints a canvas; idle setup then fails and removes it.
+    await expect(blob.locator('canvas')).toBeAttached({ timeout: 10000 })
+    await expect(blob.locator('canvas')).toHaveCount(0, { timeout: 10000 })
+    await expect(blob.locator(':scope > *')).toHaveCount(0)
+
+    const blobBox = await blob.boundingBox()
+    const titleBox = await title.boundingBox()
+    expect(blobBox).not.toBeNull()
+    expect(titleBox).not.toBeNull()
+    if (blobBox && titleBox) {
+      // Reserved square from clamp(11.25rem, 28vw, 20rem) at 1280px → 20rem = 320px
+      expect(blobBox.width).toBeGreaterThanOrEqual(300)
+      expect(blobBox.height).toBeGreaterThanOrEqual(300)
+      expect(Math.abs(blobBox.width - blobBox.height)).toBeLessThan(2)
+      // Title stays under the reserved blob space (including the -1.5rem overlap).
+      expect(titleBox.y).toBeGreaterThan(blobBox.y)
+      expect(titleBox.y).toBeLessThan(blobBox.y + blobBox.height)
+    }
+  } finally {
+    await noWebgl.close()
+  }
+})
+
 test('feature page code blocks collapse on mobile and copy', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 })
   await page.goto('/features/invoker-commands')
