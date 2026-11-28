@@ -30,6 +30,19 @@ import { useEffect, useRef, useState } from 'react';
  * @param {string} [props.accent='#6cc4ff'] Six-digit hex colour of the light strip and glow the chrome reflects.
  * @param {string} [props.base='#0d1729'] Six-digit hex colour of the dark room the chrome reflects.
  */
+/**
+ * Client-only probe. HeroBlob loads this module with ssr: false, so window exists.
+ * @returns {boolean}
+ */
+function canUseWebgl() {
+  try {
+    const probe = document.createElement('canvas');
+    return !!(probe.getContext('webgl') || probe.getContext('experimental-webgl'));
+  } catch {
+    return false;
+  }
+}
+
 export default function ChromeBlob({
   className,
   style,
@@ -40,7 +53,8 @@ export default function ChromeBlob({
   base = '#0d1729',
 }) {
   const canvasRef = useRef(null);
-  const [failed, setFailed] = useState(false);
+  // Know before the first paint when WebGL is missing, so we never mount a canvas that we tear down.
+  const [failed, setFailed] = useState(() => !canUseWebgl());
 
   useEffect(() => {
     const canvas = canvasRef.current;

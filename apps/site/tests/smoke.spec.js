@@ -28,16 +28,20 @@ test('no-WebGL: no blob is rendered and hero layout stays reserved', async () =>
   const page = await noWebgl.newPage({ viewport: { width: 1280, height: 800 } })
 
   try {
+    const blobChunk = page.waitForResponse(
+      (response) => response.url().includes('ChromeBlob') && response.ok(),
+      { timeout: 10000 }
+    )
     await page.goto('http://localhost:3000/')
+    await blobChunk
 
     const blob = page.locator('.hero-blob')
     const title = page.locator('.hero-title')
     await expect(blob).toBeVisible()
     await expect(title).toBeVisible()
 
-    // Client mount paints a canvas; idle setup then fails and removes it.
-    await expect(blob.locator('canvas')).toBeAttached({ timeout: 10000 })
-    await expect(blob.locator('canvas')).toHaveCount(0, { timeout: 10000 })
+    // After the client chunk mounts with WebGL unavailable, nothing is drawn.
+    await expect(blob.locator('canvas')).toHaveCount(0)
     await expect(blob.locator(':scope > *')).toHaveCount(0)
 
     const blobBox = await blob.boundingBox()
