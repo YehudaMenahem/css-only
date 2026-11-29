@@ -18,6 +18,7 @@ import { useEffect, useRef, useState } from 'react';
  *  - the render loop stops when the element scrolls out of view or the tab hides
  *  - resolution drops automatically when frames get slow
  *  - with prefers-reduced-motion it draws one still frame and no loop
+ *  - if WebGL is unavailable it renders nothing; the parent keeps the reserved size
  *  - no drag handling, so it never blocks scrolling on touch screens
  *
  * @param {object} props
@@ -29,6 +30,19 @@ import { useEffect, useRef, useState } from 'react';
  * @param {string} [props.accent='#6cc4ff'] Six-digit hex colour of the light strip and glow the chrome reflects.
  * @param {string} [props.base='#0d1729'] Six-digit hex colour of the dark room the chrome reflects.
  */
+/**
+ * Client-only probe. HeroBlob loads this module with ssr: false, so window exists.
+ * @returns {boolean}
+ */
+function canUseWebgl() {
+  try {
+    const probe = document.createElement('canvas');
+    return !!(probe.getContext('webgl') || probe.getContext('experimental-webgl'));
+  } catch {
+    return false;
+  }
+}
+
 export default function ChromeBlob({
   className,
   style,
@@ -39,7 +53,8 @@ export default function ChromeBlob({
   base = '#0d1729',
 }) {
   const canvasRef = useRef(null);
-  const [failed, setFailed] = useState(false);
+  // Know before the first paint when WebGL is missing, so we never mount a canvas that we tear down.
+  const [failed, setFailed] = useState(() => !canUseWebgl());
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -291,26 +306,8 @@ export default function ChromeBlob({
     };
   }, [interactive, maxFps, maxDpr, accent, base]);
 
-  if (failed) {
-    // No WebGL: a still, metallic-looking shape stands in for the blob.
-    return (
-      <div
-        aria-hidden="true"
-        className={className}
-        style={{ width: '100%', height: '100%', display: 'grid', placeItems: 'center', ...style }}
-      >
-        <div
-          style={{
-            width: '45%',
-            aspectRatio: '1',
-            borderRadius: '46% 54% 58% 42% / 50% 44% 56% 50%',
-            background: `radial-gradient(circle at 35% 28%, #ffffff 0%, #9aa3b5 22%, ${base} 55%, ${accent} 100%)`,
-            filter: 'blur(2px)',
-          }}
-        />
-      </div>
-    );
-  }
+  // No WebGL: render nothing. The parent (.hero-blob) keeps its reserved size so CLS stays 0.
+  if (failed) return null;
 
   return (
     <canvas

@@ -39,6 +39,14 @@ Desktop, before → after: open 172.7 (173.1) → 97.8 (98.1) ms; close 171.6 (1
 
 ---
 
+## Hero chrome blob: WebGL client exception · Core ✅
+
+Issue #43. The homepage hero uses a raymarched liquid-chrome blob that CSS cannot produce: interactive lighting, a burst spring, and a transparent canvas over the page. That makes it an approved exception to the CSS-only rule — a `"use client"` component loaded with `ssr: false`, not a kit component and not an "after" demo.
+
+**How:** Three modes. With WebGL, the animated shader runs (or one still frame when `prefers-reduced-motion: reduce`). Without WebGL, nothing is drawn — no CSS fallback ball — while `.hero-blob` keeps its reserved size so CLS stays 0. WebGL support is only known after hydration, so the empty box must not collapse.
+
+---
+
 ## Open
 
 ### Sessions 1–2 · kit to TypeScript
