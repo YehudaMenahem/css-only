@@ -175,21 +175,19 @@
     color: #8b9bb0;
   }
 
+  /*
+   * Rotated band (no clip-path). Stripe edges stay axis-aligned in the
+   * element; the band is rotated so transform AA can smooth them.
+   * ~1.5px soft gaps between stops avoid hard stair-steps.
+   */
   .feature-caution {
     position: absolute;
-    inset-block-start: 1.15rem;
-    inset-inline-end: -1.6rem;
-    width: 6.5rem;
-    height: 1.15rem;
+    inset-block-start: 1.1rem;
+    inset-inline-end: -0.95rem;
+    width: 5.25rem;
+    height: 0.55rem;
     transform: rotate(40deg);
-    background: repeating-linear-gradient(
-      -45deg,
-      #111 0,
-      #111 0.4rem,
-      #f5d547 0.4rem,
-      #f5d547 0.8rem
-    );
-    box-shadow: 0 0 0 1px rgb(0 0 0 / 40%);
+    background: repeating-linear-gradient(90deg, #facc15 0 2.5px, #111 4px 6.5px);
     pointer-events: none;
   }
 
