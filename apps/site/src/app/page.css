@@ -177,20 +177,19 @@
 
   .feature-caution {
     position: absolute;
-    inset-block-start: 0.85rem;
-    inset-inline-end: 0;
-    width: 4.75rem;
-    height: 1.1rem;
-    transform: rotate(35deg);
-    transform-origin: top right;
+    inset-block-start: 1.15rem;
+    inset-inline-end: -1.6rem;
+    width: 6.5rem;
+    height: 1.15rem;
+    transform: rotate(40deg);
     background: repeating-linear-gradient(
       -45deg,
       #111 0,
-      #111 0.45rem,
-      #f5d547 0.45rem,
-      #f5d547 0.9rem
+      #111 0.4rem,
+      #f5d547 0.4rem,
+      #f5d547 0.8rem
     );
-    box-shadow: 0 0 0 1px rgb(0 0 0 / 35%);
+    box-shadow: 0 0 0 1px rgb(0 0 0 / 40%);
     pointer-events: none;
   }
 
@@ -289,6 +288,10 @@
   }
 
   @media (width <= 40rem) {
+    .section-title {
+      font-size: clamp(1.75rem, 9vw, var(--font-size-2xl));
+    }
+
     .pitch {
       padding: var(--space-md);
     }
