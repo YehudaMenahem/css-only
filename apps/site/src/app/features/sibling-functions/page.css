@@ -1,0 +1,218 @@
+@layer components {
+  .sibling-demo-block {
+    display: flex;
+    flex-direction: column;
+    align-self: stretch;
+    gap: var(--space-sm);
+    width: calc(100% + 1.5rem);
+    min-width: 0;
+    margin-inline: -0.75rem;
+  }
+
+  .sibling-demo {
+    display: flex;
+    flex-direction: column;
+    align-self: stretch;
+    gap: var(--space-md);
+    width: 100%;
+    min-width: 0;
+  }
+
+  .sibling-demo-note {
+    color: var(--color-text-dimmer);
+    font-size: var(--font-size-xs);
+    line-height: var(--line-height-relaxed);
+  }
+
+  .sibling-example {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    width: 100%;
+    min-width: 0;
+  }
+
+  .sibling-kicker {
+    color: var(--color-text-dimmer);
+    font-size: var(--font-size-xs);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .sibling-stagger,
+  .sibling-spread,
+  .sibling-ring {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .sibling-stagger {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    width: 100%;
+  }
+
+  .sibling-stagger-item {
+    padding: 0.75rem 1rem;
+    background: var(--color-surface-elevated);
+    border: 1px solid var(--color-border);
+    border-radius: 0.25rem;
+  }
+
+  .sibling-stagger-kicker {
+    display: block;
+    margin-bottom: 0.25rem;
+    color: var(--color-accent);
+    font-size: var(--font-size-xs);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .sibling-stagger-item p {
+    color: var(--color-text-dim);
+    font-size: var(--font-size-sm);
+    line-height: var(--line-height-relaxed);
+  }
+
+  .sibling-spread {
+    --sibling-gap: 0.25rem;
+
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sibling-gap);
+    width: 100%;
+  }
+
+  .sibling-spread-item {
+    padding: 0.5rem 0.125rem;
+    border: 1px solid var(--color-border);
+    border-radius: 0.25rem;
+    background: var(--color-surface-elevated);
+    color: var(--color-text);
+    font-size: 0.75rem;
+    line-height: 1.2;
+    text-align: center;
+  }
+
+  .sibling-ring {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+
+  .sibling-ring-item {
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border: 1px solid var(--color-accent);
+    border-radius: 50%;
+    background: var(--color-surface-elevated);
+    color: var(--color-text);
+    font-size: var(--font-size-sm);
+  }
+
+  .sibling-demo-js .sibling-spread {
+    flex-wrap: nowrap;
+  }
+
+  .sibling-demo-js .sibling-spread-item {
+    flex: 1 1 calc((100% - (var(--n) - 1) * var(--sibling-gap)) / var(--n));
+    min-width: 0;
+  }
+
+  .sibling-demo-js .sibling-ring {
+    display: block;
+    position: relative;
+    width: min(16rem, 100%);
+    aspect-ratio: 1;
+    margin-inline: auto;
+  }
+
+  .sibling-demo-js .sibling-ring-item {
+    --angle: calc(var(--i) * 360deg / var(--n) - 90deg);
+
+    position: absolute;
+    top: calc(50% + sin(var(--angle)) * 32%);
+    left: calc(50% + cos(var(--angle)) * 32%);
+    translate: -50% -50%;
+  }
+
+  @keyframes sibling-rise {
+    from {
+      opacity: 0;
+      transform: translateY(0.75rem);
+    }
+
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  /* Stagger only when the preference is no-preference. The reduce query clears it. */
+  @media (prefers-reduced-motion: no-preference) {
+    .sibling-demo-js .sibling-stagger-item {
+      animation-name: sibling-rise;
+      animation-duration: 700ms;
+      animation-timing-function: ease;
+      animation-fill-mode: both;
+      animation-delay: calc(var(--i) * 80ms);
+    }
+  }
+
+  /*
+   * sibling-index() and sibling-count() return a number, so @supports tests
+   * a declaration with a unit. Equal widths and the circle's position stay
+   * inside this block. Outside it, the row wraps at the width of each word
+   * and the circle is that same wrapping row.
+   * https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/sibling-index
+   */
+  @supports (top: calc(sibling-index() * 1px)) and (top: calc(sibling-count() * 1px)) {
+    @media (prefers-reduced-motion: no-preference) {
+      .sibling-demo-css .sibling-stagger-item {
+        animation-name: sibling-rise;
+        animation-duration: 700ms;
+        animation-timing-function: ease;
+        animation-fill-mode: both;
+        animation-delay: calc((sibling-index() - 1) * 80ms);
+      }
+    }
+
+    .sibling-demo-css .sibling-spread {
+      flex-wrap: nowrap;
+    }
+
+    .sibling-demo-css .sibling-spread-item {
+      flex: 1 1 calc((100% - (sibling-count() - 1) * var(--sibling-gap)) / sibling-count());
+      min-width: 0;
+    }
+
+    .sibling-demo-css .sibling-ring {
+      display: block;
+      position: relative;
+      width: min(16rem, 100%);
+      aspect-ratio: 1;
+      margin-inline: auto;
+    }
+
+    .sibling-demo-css .sibling-ring-item {
+      --angle: calc((sibling-index() - 1) * 360deg / sibling-count() - 90deg);
+
+      position: absolute;
+      top: calc(50% + sin(var(--angle)) * 32%);
+      left: calc(50% + cos(var(--angle)) * 32%);
+      translate: -50% -50%;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sibling-demo-js .sibling-stagger-item,
+    .sibling-demo-css .sibling-stagger-item {
+      animation: none;
+    }
+  }
+}
