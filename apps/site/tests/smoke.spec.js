@@ -66,6 +66,63 @@ test('homepage hero shows a chrome blob canvas without console errors', async ({
   expect(errors).toEqual([])
 })
 
+test('ready feature cards are links and coming cards show Coming soon', async ({ page }) => {
+  await page.goto('/')
+
+  const readyCard = page.locator('.feature-card-ready').first()
+  await expect(readyCard).toHaveAttribute('href', /\/features\//)
+  await expect(readyCard).toBeVisible()
+
+  const comingCards = page.locator('.feature-card-coming')
+  await expect(comingCards.first()).toBeVisible()
+  await expect(comingCards).toHaveCount(4)
+  for (const card of await comingCards.all()) {
+    await expect(card).toHaveAttribute('href', /\/features\//)
+    await expect(card.getByText('Coming soon', { exact: true })).toBeVisible()
+  }
+
+  await expect(page.getByRole('heading', { level: 2, name: 'Coming next' })).toBeVisible()
+})
+
+test('feature card focus is visible for keyboard users', async ({ page }) => {
+  await page.goto('/')
+
+  const firstCard = page.locator('.feature-card-ready').first()
+  await firstCard.focus()
+  await expect(firstCard).toBeFocused()
+
+  const outlineWidth = await firstCard.evaluate((el) => {
+    const styles = el.ownerDocument.defaultView.getComputedStyle(el)
+    return styles.outlineWidth
+  })
+  const outlineStyle = await firstCard.evaluate((el) => {
+    const styles = el.ownerDocument.defaultView.getComputedStyle(el)
+    return styles.outlineStyle
+  })
+  expect(outlineStyle).not.toBe('none')
+  expect(Number.parseFloat(outlineWidth)).toBeGreaterThan(0)
+})
+
+test('home feature cards do not overflow at 320px', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 720 })
+  await page.goto('/')
+
+  const overflow = await page.locator('html').evaluate((el) => ({
+    scrollWidth: el.scrollWidth,
+    clientWidth: el.clientWidth,
+  }))
+  expect(overflow.scrollWidth).toBeLessThanOrEqual(overflow.clientWidth + 1)
+
+  for (const card of await page.locator('.feature-card').all()) {
+    const box = await card.boundingBox()
+    expect(box).not.toBeNull()
+    if (box) {
+      expect(box.x).toBeGreaterThanOrEqual(0)
+      expect(box.x + box.width).toBeLessThanOrEqual(321)
+    }
+  }
+})
+
 test('no-WebGL: no blob is rendered and hero layout stays reserved', async () => {
   // WebGL can only be disabled with Chromium launch args, so use a dedicated browser.
   const { chromium } = await import('@playwright/test')
