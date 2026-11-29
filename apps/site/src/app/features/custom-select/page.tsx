@@ -125,15 +125,17 @@ export function ScriptedSelect() {
   )
 }`
 
-const afterCode = `<label className="select-field">
-  <span className="select-field-label">Edition</span>
-  <select className="base-select" name="edition" defaultValue="night">
+const afterCode = `<div className="select-field">
+  <label className="select-field-label" htmlFor="edition-base">
+    Edition
+  </label>
+  <select id="edition-base" className="base-select" name="edition" defaultValue="night">
     <option value="night">Night</option>
     <option value="morning">Morning</option>
     <option value="weekend">Weekend</option>
     <option value="archive">Archive</option>
   </select>
-</label>
+</div>
 
 /* Server Component. No handlers, no "use client".
    The rules outside @supports style an ordinary select.
@@ -190,6 +192,7 @@ export default function CustomSelectPage() {
       title="Custom Select"
       before="react-select"
       after="appearance: base-select"
+      lead="Style a native select in CSS — no react-select."
       description="A styled menu that is still a select. The same job as react-select, without a client component, and without a second keyboard or screen-reader implementation."
       beforeDemo={
         <div className="select-demo">
@@ -204,16 +207,18 @@ export default function CustomSelectPage() {
       }
       afterDemo={
         <div className="select-demo">
-          <label className="select-field">
-            <span className="select-field-label">Edition</span>
-            <select className="base-select" name="edition" defaultValue="night">
+          <div className="select-field">
+            <label className="select-field-label" htmlFor="edition-base">
+              Edition
+            </label>
+            <select id="edition-base" className="base-select" name="edition" defaultValue="night">
               {editionOptions.map((option) => (
                 <option key={option.value} value={option.value}>
                   {option.label}
                 </option>
               ))}
             </select>
-          </label>
+          </div>
           <p className="select-demo-note">
             Server Component. This is a <code>select</code>. Arrow keys, typeahead, and the screen
             reader mapping stay with the browser. React does not handle the click.{' '}

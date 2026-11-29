@@ -187,7 +187,6 @@ test('invoker dialog opens and closes from HTML', async ({ page }) => {
 
 const unfinishedFeatures = [
   '/features/view-transitions',
-  '/features/custom-select',
   '/features/css-carousel',
   '/features/sibling-functions',
 ]
