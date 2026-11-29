@@ -29,18 +29,22 @@ test('blob-mode analytics stays quiet under automation and without umami', async
   await expect(page.locator('script[src*="umami"]')).toHaveCount(0)
   await expect(page.locator('script[data-website-id]')).toHaveCount(0)
 
-  const state = await page.evaluate(() => ({
-    webdriver: navigator.webdriver === true,
-    umamiDefined: typeof window.umami !== 'undefined',
-  }))
+  const state = await page.evaluate(() => {
+    const view = globalThis
+    return {
+      webdriver: view.navigator.webdriver === true,
+      umamiDefined: typeof view.umami !== 'undefined',
+    }
+  })
   expect(state.webdriver).toBe(true)
   expect(state.umamiDefined).toBe(false)
 
   // Same call shape as production tracking: missing umami must not throw.
   await page.evaluate(() => {
-    const track = window.umami && window.umami.track
+    const view = globalThis
+    const track = view.umami && view.umami.track
     if (typeof track === 'function') {
-      track.call(window.umami, 'blob-mode', { mode: 'webgl' })
+      track.call(view.umami, 'blob-mode', { mode: 'webgl' })
     }
   })
 
