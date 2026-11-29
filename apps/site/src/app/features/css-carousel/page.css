@@ -1,0 +1,302 @@
+@layer components {
+  .carousel-demo {
+    display: flex;
+    flex-direction: column;
+    align-self: stretch;
+    gap: var(--space-sm);
+
+    /* demo-content adds its own padding. Cancel it so the row lines up with the heading. */
+    width: calc(100% + 2 * var(--space-md));
+    margin-inline: calc(var(--space-md) * -1);
+    min-width: 0;
+  }
+
+  .carousel-frame {
+    position: relative;
+    min-width: 0;
+  }
+
+  .carousel-track {
+    min-width: 0;
+  }
+
+  .carousel-slide {
+    min-height: 12rem;
+    padding: var(--space-md);
+    padding-inline: 3.25rem;
+    background: var(--color-surface-elevated);
+  }
+
+  .carousel-slide:nth-child(even) {
+    background: var(--color-bg);
+  }
+
+  .carousel-index {
+    display: block;
+    margin-bottom: var(--space-xs);
+    color: var(--color-text);
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-bold);
+    line-height: 1;
+  }
+
+  .carousel-kicker {
+    display: block;
+    margin-bottom: 0.25rem;
+    color: var(--color-accent);
+    font-size: var(--font-size-xs);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .carousel-slide p {
+    color: var(--color-text-dim);
+    font-size: var(--font-size-sm);
+    line-height: var(--line-height-relaxed);
+  }
+
+  .carousel-note {
+    color: var(--color-text-dimmer);
+    font-size: var(--font-size-xs);
+    line-height: var(--line-height-relaxed);
+  }
+
+  .carousel-js .carousel-frame {
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    border-radius: 0.25rem;
+    container-type: inline-size;
+  }
+
+  .carousel-js .carousel-track {
+    display: flex;
+  }
+
+  .carousel-js .carousel-slide {
+    flex: 0 0 100%;
+  }
+
+  .carousel-js:focus-visible {
+    outline: 2px solid var(--color-text);
+    outline-offset: 3px;
+  }
+
+  /* The transform is the JavaScript. The transition is the part reduced motion removes. */
+  @media (prefers-reduced-motion: no-preference) {
+    .carousel-js .carousel-track {
+      transition: transform 250ms ease;
+    }
+  }
+
+  .carousel-control,
+  .carousel-dot {
+    border: 1px solid var(--color-border);
+    background: var(--color-surface-elevated);
+    color: var(--color-text);
+    cursor: pointer;
+  }
+
+  .carousel-control:focus-visible,
+  .carousel-dot:focus-visible {
+    outline: 2px solid var(--color-text);
+    outline-offset: 3px;
+  }
+
+  .carousel-control:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+
+  .carousel-control {
+    position: absolute;
+    top: 50%;
+    z-index: 1;
+    width: 2.25rem;
+    height: 2.25rem;
+    translate: 0 -50%;
+    border-radius: 50%;
+    font-size: var(--font-size-lg);
+    line-height: 1;
+  }
+
+  .carousel-control-prev {
+    left: 0.5rem;
+  }
+
+  .carousel-control-next {
+    right: 0.5rem;
+  }
+
+  .carousel-dots {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+
+  .carousel-dot {
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 50%;
+    font-size: var(--font-size-xs);
+    line-height: 1;
+  }
+
+  .carousel-dot[aria-current='true'] {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+    color: var(--color-bg);
+  }
+
+  /*
+   * Fallback for every current browser: a swipeable snap scroller.
+   * Smooth scrolling is the enhancement reduced motion turns off.
+   * Buttons and markers stay in @supports, because generating them
+   * is what ::scroll-button() and ::scroll-marker do.
+   */
+  .carousel-css .carousel-track {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 100%;
+    container-type: inline-size;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-behavior: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-border) transparent;
+    border: 1px solid var(--color-border);
+    border-radius: 0.25rem;
+    background: var(--color-bg);
+
+    &:focus-visible {
+      outline: 2px solid var(--color-text);
+      outline-offset: 3px;
+    }
+  }
+
+  .carousel-css .carousel-slide {
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+
+  @container (max-width: 24rem) {
+    .carousel-slide {
+      padding-inline: 2.5rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .carousel-css .carousel-track {
+      scroll-behavior: smooth;
+    }
+  }
+
+  @supports selector(::scroll-button(inline-start)) and selector(::scroll-marker) and
+    (scroll-marker-group: after) {
+    .carousel-css .carousel-track {
+      anchor-name: --css-carousel;
+      scroll-marker-group: after;
+      counter-reset: carousel-slide;
+    }
+
+    .carousel-css .carousel-track::scroll-marker-group {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      min-height: 1.75rem;
+      padding-block: 0.75rem;
+    }
+
+    .carousel-css .carousel-slide {
+      counter-increment: carousel-slide;
+    }
+
+    .carousel-css .carousel-slide::scroll-marker {
+      content: counter(carousel-slide);
+      display: grid;
+      place-content: center;
+      width: 1.75rem;
+      height: 1.75rem;
+      border: 1px solid var(--color-border);
+      border-radius: 50%;
+      background: var(--color-surface-elevated);
+      color: var(--color-text);
+      font-size: var(--font-size-xs);
+      line-height: 1;
+      text-decoration: none;
+      flex: 0 0 auto;
+      cursor: pointer;
+    }
+
+    .carousel-css .carousel-slide:nth-child(1)::scroll-marker {
+      content: counter(carousel-slide) / 'Show Snap';
+    }
+
+    .carousel-css .carousel-slide:nth-child(2)::scroll-marker {
+      content: counter(carousel-slide) / 'Show Swipe';
+    }
+
+    .carousel-css .carousel-slide:nth-child(3)::scroll-marker {
+      content: counter(carousel-slide) / 'Show Buttons';
+    }
+
+    .carousel-css .carousel-slide:nth-child(4)::scroll-marker {
+      content: counter(carousel-slide) / 'Show Dots';
+    }
+
+    /* stylelint's syntax data does not know :target-current yet. It is the active marker. */
+    /* stylelint-disable-next-line selector-pseudo-class-no-unknown */
+    .carousel-css .carousel-slide::scroll-marker:target-current {
+      background: var(--color-accent);
+      border-color: var(--color-accent);
+      color: var(--color-bg);
+    }
+
+    .carousel-css .carousel-slide::scroll-marker:focus-visible {
+      outline: 2px solid var(--color-text);
+      outline-offset: 3px;
+    }
+
+    /* Anchor positioning keeps the buttons on the frame. In flow, they scroll away. */
+    .carousel-css .carousel-track::scroll-button(*) {
+      position: absolute;
+      position-anchor: --css-carousel;
+      align-self: anchor-center;
+      z-index: 1;
+      margin: 0;
+      width: 2.25rem;
+      height: 2.25rem;
+      border: 1px solid var(--color-border);
+      border-radius: 50%;
+      background: var(--color-surface-elevated);
+      color: var(--color-text);
+      font-size: var(--font-size-lg);
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .carousel-css .carousel-track::scroll-button(*):focus-visible {
+      outline: 2px solid var(--color-text);
+      outline-offset: 3px;
+    }
+
+    .carousel-css .carousel-track::scroll-button(*):disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+
+    .carousel-css .carousel-track::scroll-button(inline-start) {
+      content: '‹' / 'Scroll back';
+      right: calc(anchor(left) - 3rem);
+    }
+
+    .carousel-css .carousel-track::scroll-button(inline-end) {
+      content: '›' / 'Scroll forward';
+      left: calc(anchor(right) - 3rem);
+    }
+  }
+}
