@@ -70,13 +70,17 @@ test('ready feature cards are links and coming cards show Coming soon', async ({
   await page.goto('/')
 
   const readyCard = page.locator('.feature-card-ready').first()
+  await readyCard.scrollIntoViewIfNeeded()
   await expect(readyCard).toHaveAttribute('href', /\/features\//)
   await expect(readyCard).toBeVisible()
+  await expect(readyCard).toHaveCSS('opacity', '1')
 
   const comingCards = page.locator('.feature-card-coming')
+  await comingCards.first().scrollIntoViewIfNeeded()
   await expect(comingCards.first()).toBeVisible()
   await expect(comingCards).toHaveCount(4)
   for (const card of await comingCards.all()) {
+    await card.scrollIntoViewIfNeeded()
     await expect(card).toHaveAttribute('href', /\/features\//)
     await expect(card.getByText('Coming soon', { exact: true })).toBeVisible()
   }
@@ -88,6 +92,7 @@ test('feature card focus is visible for keyboard users', async ({ page }) => {
   await page.goto('/')
 
   const firstCard = page.locator('.feature-card-ready').first()
+  await firstCard.scrollIntoViewIfNeeded()
   await firstCard.focus()
   await expect(firstCard).toBeFocused()
 
@@ -114,6 +119,7 @@ test('home feature cards do not overflow at 320px', async ({ page }) => {
   expect(overflow.scrollWidth).toBeLessThanOrEqual(overflow.clientWidth + 1)
 
   for (const card of await page.locator('.feature-card').all()) {
+    await card.scrollIntoViewIfNeeded()
     const box = await card.boundingBox()
     expect(box).not.toBeNull()
     if (box) {
@@ -121,6 +127,29 @@ test('home feature cards do not overflow at 320px', async ({ page }) => {
       expect(box.x + box.width).toBeLessThanOrEqual(321)
     }
   }
+})
+
+test('home page reduced motion keeps hero and cards fully visible', async ({ browser }) => {
+  const context = await browser.newContext({ reducedMotion: 'reduce' })
+  const page = await context.newPage()
+  await page.goto('/')
+
+  const title = page.locator('.hero-title')
+  const subtitle = page.locator('.hero-subtitle')
+  await expect(title).toBeVisible()
+  await expect(subtitle).toBeVisible()
+  await expect(title).toHaveCSS('opacity', '1')
+  await expect(subtitle).toHaveCSS('opacity', '1')
+
+  const cardItem = page.locator('.features-grid > li').first()
+  await expect(cardItem).toHaveCSS('animation-name', 'none')
+  await expect(cardItem).toHaveCSS('opacity', '1')
+
+  const readyCard = page.locator('.feature-card-ready').first()
+  await expect(readyCard).toBeVisible()
+  await expect(readyCard).toHaveCSS('opacity', '1')
+
+  await context.close()
 })
 
 test('no-WebGL: no blob is rendered and hero layout stays reserved', async () => {
