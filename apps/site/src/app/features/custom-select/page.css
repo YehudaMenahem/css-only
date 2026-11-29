@@ -1,0 +1,218 @@
+@layer components {
+  .select-demo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-sm);
+    width: 100%;
+    text-align: center;
+  }
+
+  .select-demo-note {
+    max-width: 28rem;
+    color: var(--color-text-dimmer);
+    font-size: var(--font-size-xs);
+    line-height: var(--line-height-relaxed);
+  }
+
+  .select-field {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.5rem;
+    width: min(100%, 18rem);
+    text-align: start;
+  }
+
+  .select-field-label {
+    color: var(--color-text-dimmer);
+    font-size: var(--font-size-xs);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  /*
+   * Outside @supports this is an ordinary select. color-scheme keeps the
+   * operating-system control readable on the dark page. The base-select
+   * rules below are ignored where the value is unsupported, including
+   * Firefox, where it exists only behind preferences that this page does
+   * not turn on.
+   */
+  .base-select {
+    width: 100%;
+    min-height: 2.75rem;
+    padding-inline: 0.875rem;
+    white-space: nowrap;
+    border: 1px solid var(--color-border);
+    border-radius: 0.5rem;
+    background-color: var(--color-surface-elevated);
+    color: var(--color-text);
+    color-scheme: dark;
+    accent-color: var(--color-accent);
+    cursor: pointer;
+  }
+
+  .base-select:focus-visible {
+    outline: 2px solid var(--color-text);
+    outline-offset: 3px;
+  }
+
+  .scripted-select-button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.75rem 0.875rem;
+    border: 1px solid var(--color-border);
+    border-radius: 0.5rem;
+    background: var(--color-surface-elevated);
+    color: var(--color-text);
+    font: inherit;
+    text-align: start;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .scripted-select-button:hover,
+  .scripted-select[data-open='true'] .scripted-select-button {
+    border-color: var(--color-accent);
+  }
+
+  .scripted-select-button:focus-visible {
+    outline: 2px solid var(--color-text);
+    outline-offset: 3px;
+  }
+
+  .scripted-select-icon {
+    flex: none;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-right: 2px solid var(--color-accent);
+    border-bottom: 2px solid var(--color-accent);
+    translate: 0 -0.125rem;
+    rotate: 45deg;
+    transition: rotate var(--transition-base);
+  }
+
+  .scripted-select[data-open='true'] .scripted-select-icon {
+    translate: 0 0.125rem;
+    rotate: 225deg;
+  }
+
+  .scripted-select-list {
+    position: absolute;
+    z-index: 2;
+    inset-inline: 0;
+    top: calc(100% + 0.25rem);
+    margin: 0;
+    padding: 0.25rem;
+    list-style: none;
+    border: 1px solid var(--color-border);
+    border-radius: 0.75rem;
+    background: var(--color-surface-elevated);
+    box-shadow: 0 16px 40px rgb(0 0 0 / 45%);
+  }
+
+  .scripted-select-option {
+    padding: 0.625rem 0.75rem;
+    border-radius: 0.5rem;
+    color: var(--color-text);
+    cursor: pointer;
+  }
+
+  .scripted-select-option[data-active='true'] {
+    background: color-mix(in srgb, var(--color-accent) 16%, transparent);
+  }
+
+  .scripted-select-option[aria-selected='true'] {
+    color: var(--color-accent);
+  }
+
+  @supports (appearance: base-select) {
+    .base-select,
+    .base-select::picker(select) {
+      appearance: base-select;
+    }
+
+    .base-select {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-block: 0.75rem;
+      background-color: var(--color-surface-elevated);
+    }
+
+    .base-select:hover,
+    .base-select:open {
+      border-color: var(--color-accent);
+    }
+
+    .base-select::picker-icon {
+      content: '';
+      width: 0.5rem;
+      height: 0.5rem;
+      margin-inline-end: 0.15rem;
+      border-right: 2px solid var(--color-accent);
+      border-bottom: 2px solid var(--color-accent);
+      background: transparent;
+      translate: 0 -0.125rem;
+      rotate: 45deg;
+      transition: rotate var(--transition-base);
+    }
+
+    .base-select:open::picker-icon {
+      translate: 0 0.125rem;
+      rotate: 225deg;
+    }
+
+    .base-select::picker(select) {
+      /* Prefer below the control. most-block-size would open upward whenever
+         the control sits near the middle of the screen. */
+      position-area: block-end span-inline-end;
+      position-try-order: normal;
+      position-try-fallbacks: flip-block;
+      padding: 0.25rem;
+      border: 1px solid var(--color-border);
+      border-radius: 0.75rem;
+      background-color: var(--color-surface-elevated);
+      color: var(--color-text);
+      color-scheme: dark;
+      box-shadow: 0 16px 40px rgb(0 0 0 / 45%);
+    }
+
+    .base-select option {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.625rem 0.75rem;
+      border: 0;
+      border-radius: 0.5rem;
+      background-color: transparent;
+      color: var(--color-text);
+    }
+
+    .base-select option:hover,
+    .base-select option:focus {
+      background-color: color-mix(in srgb, var(--color-accent) 16%, transparent);
+    }
+
+    .base-select option:checked {
+      color: var(--color-accent);
+    }
+
+    .base-select option::checkmark {
+      color: var(--color-accent);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .scripted-select-icon,
+    .base-select::picker-icon {
+      transition: none;
+    }
+  }
+}
