@@ -132,14 +132,24 @@
 }
 
 /* Badge lives in @layer components (globals.css), which wins over layout.
-   Keep header-badge tweaks in the same layer so they apply. */
+   Keep header-badge tweaks in the same layer so they apply.
+   Scoped to the header logo only — shared .badge / .badge-accent
+   (FeatureTemplate, ComingSoon, etc.) stay unchanged. */
 @layer components {
+  .site-header .logo .badge.badge-accent {
+    font-size: 12px;
+    font-weight: 500;
+    padding: 0.125rem 0.5rem;
+    letter-spacing: 0.04em;
+    color: var(--color-accent);
+    background: color-mix(in srgb, var(--color-accent) 10%, var(--color-bg));
+    border-color: color-mix(in srgb, var(--color-accent) 22%, var(--color-border));
+  }
+
   @media (width <= 40rem) {
     .site-header .logo .badge {
       flex-shrink: 0;
       white-space: nowrap;
-      font-size: 0.75rem;
-      padding: 0.2rem 0.5rem;
     }
   }
 }
