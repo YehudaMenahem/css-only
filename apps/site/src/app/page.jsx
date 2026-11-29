@@ -2,6 +2,7 @@ import Script from 'next/script'
 import { Modal } from 'css-only-kit'
 import 'css-only-kit/Modal.css'
 import HeroBlob from '@/components/HeroBlob'
+import { features } from './features'
 import './page.css'
 
 const isProduction = process.env.VERCEL_ENV === 'production'
@@ -10,57 +11,8 @@ const isProduction = process.env.VERCEL_ENV === 'production'
  * Home page component
  */
 export default function HomePage() {
-  const features = [
-    {
-      id: 'view-transitions',
-      title: 'View Transitions',
-      before: 'Framer Motion',
-      after: '@view-transition',
-      href: '/features/view-transitions',
-    },
-    {
-      id: 'scroll-animations',
-      title: 'Scroll Animations',
-      before: 'GSAP ScrollTrigger',
-      after: 'animation-timeline',
-      href: '/features/scroll-animations',
-    },
-    {
-      id: 'anchor-positioning',
-      title: 'Anchor Positioning',
-      before: 'Floating UI / Radix',
-      after: 'anchor-name + popover',
-      href: '/features/anchor-positioning',
-    },
-    {
-      id: 'invoker-commands',
-      title: 'Modal & Dialog',
-      before: 'useState / Radix',
-      after: 'commandfor + closedby',
-      href: '/features/invoker-commands',
-    },
-    {
-      id: 'custom-select',
-      title: 'Custom Select',
-      before: 'react-select',
-      after: 'appearance: base-select',
-      href: '/features/custom-select',
-    },
-    {
-      id: 'css-carousel',
-      title: 'CSS Carousel',
-      before: 'Embla / Swiper',
-      after: '::scroll-button pseudo',
-      href: '/features/css-carousel',
-    },
-    {
-      id: 'sibling-functions',
-      title: 'Sibling Functions',
-      before: "style={{'--i': index}}",
-      after: 'sibling-index()',
-      href: '/features/sibling-functions',
-    },
-  ]
+  const readyFeatures = features.filter((feature) => feature.status === 'ready')
+  const comingFeatures = features.filter((feature) => feature.status === 'coming')
 
   return (
     <>
@@ -113,27 +65,67 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="features section">
+      <section className="features section" aria-labelledby="features-heading">
         <div className="container">
-          <h2 className="section-title">Seven CSS-Only Replacements</h2>
-          <div className="features-grid">
-            {features.map((feature) => (
-              <a key={feature.id} href={feature.href} className="feature-card">
-                <h3 className="feature-title">{feature.title}</h3>
-                <div className="feature-comparison">
-                  <div className="comparison-item">
-                    <span className="comparison-label">Before</span>
-                    <code className="comparison-value">{feature.before}</code>
-                  </div>
-                  <div className="comparison-arrow">→</div>
-                  <div className="comparison-item">
-                    <span className="comparison-label">After</span>
-                    <code className="comparison-value">{feature.after}</code>
-                  </div>
-                </div>
-              </a>
+          <h2 id="features-heading" className="section-title">
+            Seven CSS-Only Replacements
+          </h2>
+
+          <ul className="features-grid">
+            {readyFeatures.map((feature) => (
+              <li key={feature.slug}>
+                <a
+                  href={`/features/${feature.slug}`}
+                  className="feature-card feature-card-ready"
+                  aria-labelledby={`${feature.slug}-title`}
+                  aria-describedby={`${feature.slug}-desc ${feature.slug}-usage`}
+                >
+                  <h3 id={`${feature.slug}-title`} className="feature-title">
+                    {feature.title}
+                  </h3>
+                  <p id={`${feature.slug}-desc`} className="feature-description">
+                    {feature.description}
+                  </p>
+                  <p id={`${feature.slug}-usage`} className="feature-usage">
+                    <span className="feature-usage-label">Common usage</span>
+                    <span className="feature-usage-text">{feature.usage}</span>
+                  </p>
+                </a>
+              </li>
             ))}
-          </div>
+          </ul>
+
+          <h2 id="coming-next-heading" className="section-title features-coming-title">
+            Coming next
+          </h2>
+
+          <ul className="features-grid" aria-labelledby="coming-next-heading">
+            {comingFeatures.map((feature) => (
+              <li key={feature.slug}>
+                <a
+                  href={`/features/${feature.slug}`}
+                  className="feature-card feature-card-coming"
+                  aria-labelledby={`${feature.slug}-title`}
+                  aria-describedby={`${feature.slug}-status ${feature.slug}-desc ${feature.slug}-usage`}
+                >
+                  <span className="feature-caution" aria-hidden="true" />
+                  <p id={`${feature.slug}-status`} className="feature-status">
+                    Coming soon
+                  </p>
+                  <h3 id={`${feature.slug}-title`} className="feature-title">
+                    {feature.title}
+                  </h3>
+                  <p id={`${feature.slug}-desc`} className="feature-description">
+                    {feature.description}
+                  </p>
+                  <p id={`${feature.slug}-usage`} className="feature-usage">
+                    <span className="feature-usage-label">Common usage</span>
+                    <span className="feature-usage-text">{feature.usage}</span>
+                  </p>
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

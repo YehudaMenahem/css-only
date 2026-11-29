@@ -89,20 +89,48 @@
     margin-bottom: var(--space-xl);
   }
 
+  .features-coming-title {
+    margin-top: var(--space-xl);
+  }
+
   .features-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+    grid-template-columns: 1fr;
     gap: var(--space-md);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  @media (min-width: 40rem) {
+    .features-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .features-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
   }
 
   .feature-card {
-    display: block;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    height: 100%;
+    min-width: 0;
     padding: var(--space-md);
     background: var(--color-surface);
     border: 1px solid var(--color-border);
     border-radius: 0.5rem;
-    transition: all var(--transition-base);
     color: var(--color-text);
+    overflow: hidden;
+    transition:
+      border-color var(--transition-base),
+      box-shadow var(--transition-base),
+      transform var(--transition-base);
   }
 
   .feature-card:hover {
@@ -111,40 +139,134 @@
     box-shadow: 0 8px 24px color-mix(in srgb, var(--color-accent) 10%, transparent);
   }
 
+  .feature-card:focus {
+    outline: none;
+  }
+
+  .feature-card:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-color: var(--color-accent);
+  }
+
+  .feature-card-coming {
+    background: color-mix(in srgb, var(--color-surface) 88%, var(--color-bg));
+    border-color: color-mix(in srgb, var(--color-border) 80%, transparent);
+    color: var(--color-text-dim);
+  }
+
+  .feature-card-coming:hover {
+    border-color: color-mix(in srgb, var(--color-accent) 55%, var(--color-border));
+    box-shadow: 0 8px 24px color-mix(in srgb, var(--color-accent) 6%, transparent);
+  }
+
+  .feature-card-coming .feature-title {
+    color: #c5d0e0;
+  }
+
+  .feature-card-coming .feature-description,
+  .feature-card-coming .feature-usage-text {
+    color: var(--color-text-dim);
+  }
+
+  .feature-card-coming .feature-usage-label {
+    color: #8b9bb0;
+  }
+
+  .feature-caution {
+    position: absolute;
+    inset-block-start: 0.85rem;
+    inset-inline-end: -1.75rem;
+    width: 7.5rem;
+    height: 1.1rem;
+    transform: rotate(35deg);
+    background: repeating-linear-gradient(
+      -45deg,
+      #111 0,
+      #111 0.45rem,
+      #f5d547 0.45rem,
+      #f5d547 0.9rem
+    );
+    box-shadow: 0 0 0 1px rgb(0 0 0 / 35%);
+    pointer-events: none;
+  }
+
+  .feature-status {
+    align-self: flex-start;
+    margin: 0;
+    padding: 0.2rem 0.55rem;
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-medium);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #111;
+    background: #f5d547;
+    border: 1px solid #111;
+    border-radius: 0.25rem;
+  }
+
   .feature-title {
     font-size: var(--font-size-lg);
-    margin-bottom: var(--space-sm);
+    margin: 0;
+    overflow-wrap: anywhere;
   }
 
-  .feature-comparison {
-    display: flex;
-    align-items: center;
-    gap: var(--space-sm);
+  .feature-description {
+    margin: 0;
+    color: var(--color-text-dim);
     font-size: var(--font-size-sm);
+    line-height: var(--line-height-relaxed);
+    overflow-wrap: anywhere;
   }
 
-  .comparison-item {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
+  .feature-usage {
+    display: grid;
     gap: 0.25rem;
+    margin: 0;
+    margin-block-start: auto;
+    padding-block-start: var(--space-xs);
   }
 
-  .comparison-label {
+  .feature-usage-label {
     font-size: var(--font-size-xs);
     text-transform: uppercase;
     letter-spacing: 0.05em;
     color: var(--color-text-dimmer);
   }
 
-  .comparison-value {
+  .feature-usage-text {
     color: var(--color-text-dim);
+    font-size: var(--font-size-sm);
+    line-height: var(--line-height-normal);
+    overflow-wrap: anywhere;
   }
 
-  .comparison-arrow {
-    color: var(--color-accent);
-    font-size: var(--font-size-xl);
-    flex-shrink: 0;
+  @supports not (color: color-mix(in srgb, white 50%, black)) {
+    .feature-card:hover {
+      box-shadow: 0 8px 24px rgb(108 196 255 / 10%);
+    }
+
+    .feature-card-coming {
+      background: #0b1422;
+      border-color: #18263d;
+    }
+
+    .feature-card-coming:hover {
+      border-color: #3a5678;
+      box-shadow: 0 8px 24px rgb(108 196 255 / 6%);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .btn,
+    .feature-card {
+      transition: none;
+    }
+
+    .btn:hover,
+    .feature-card:hover {
+      transform: none;
+    }
   }
 
   /* Pitch section */
