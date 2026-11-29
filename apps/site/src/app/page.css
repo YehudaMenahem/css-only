@@ -87,6 +87,8 @@
   .section-title {
     text-align: center;
     margin-bottom: var(--space-xl);
+    max-width: 100%;
+    overflow-wrap: anywhere;
   }
 
   .features-coming-title {
@@ -102,13 +104,13 @@
     padding: 0;
   }
 
-  @media (min-width: 40rem) {
+  @media (width >= 40rem) {
     .features-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 
-  @media (min-width: 64rem) {
+  @media (width >= 64rem) {
     .features-grid {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
@@ -176,10 +178,11 @@
   .feature-caution {
     position: absolute;
     inset-block-start: 0.85rem;
-    inset-inline-end: -1.75rem;
-    width: 7.5rem;
+    inset-inline-end: 0;
+    width: 4.75rem;
     height: 1.1rem;
     transform: rotate(35deg);
+    transform-origin: top right;
     background: repeating-linear-gradient(
       -45deg,
       #111 0,
@@ -274,11 +277,25 @@
     background: var(--color-surface);
     border-radius: 1rem;
     padding: var(--space-xl);
+    max-width: 100%;
+    overflow-wrap: anywhere;
   }
 
   .pitch-title {
     text-align: center;
     margin-bottom: var(--space-lg);
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  @media (width <= 40rem) {
+    .pitch {
+      padding: var(--space-md);
+    }
+
+    .hero-title {
+      overflow-wrap: anywhere;
+    }
   }
 
   .pitch-content {

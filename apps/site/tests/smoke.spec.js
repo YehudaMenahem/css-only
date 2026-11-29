@@ -107,13 +107,10 @@ test('home feature cards do not overflow at 320px', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 720 })
   await page.goto('/')
 
-  const overflow = await page.evaluate(() => {
-    const doc = document.documentElement
-    return {
-      scrollWidth: doc.scrollWidth,
-      clientWidth: doc.clientWidth,
-    }
-  })
+  const overflow = await page.locator('html').evaluate((el) => ({
+    scrollWidth: el.scrollWidth,
+    clientWidth: el.clientWidth,
+  }))
   expect(overflow.scrollWidth).toBeLessThanOrEqual(overflow.clientWidth + 1)
 
   for (const card of await page.locator('.feature-card').all()) {
