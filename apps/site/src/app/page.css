@@ -175,23 +175,6 @@
     color: #8b9bb0;
   }
 
-  /*
-   * Classic hazard tape: solid filled band, 45° stripes relative to the
-   * band (then the band itself is rotated onto the corner). Stop length X
-   * is tuned for ~3–4 yellow and ~3–4 black parallelograms along the ribbon
-   * (45° projection). 0.5px soft stops reduce stair-stepping.
-   */
-  .feature-caution {
-    position: absolute;
-    inset-block-start: 1rem;
-    inset-inline-end: -1.15rem;
-    width: 6.25rem;
-    height: 0.8125rem;
-    transform: rotate(40deg);
-    background: repeating-linear-gradient(45deg, #fc0 0 16.5px, #222 17px 33.5px);
-    pointer-events: none;
-  }
-
   .feature-status {
     align-self: flex-start;
     margin: 0;

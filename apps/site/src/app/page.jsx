@@ -108,7 +108,6 @@ export default function HomePage() {
                   aria-labelledby={`${feature.slug}-title`}
                   aria-describedby={`${feature.slug}-status ${feature.slug}-desc ${feature.slug}-usage`}
                 >
-                  <span className="feature-caution" aria-hidden="true" />
                   <p id={`${feature.slug}-status`} className="feature-status">
                     Coming soon
                   </p>
