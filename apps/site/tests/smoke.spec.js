@@ -5,6 +5,49 @@ test('home page loads', async ({ page }) => {
   await expect(page).toHaveTitle(/CSS-Only Showcase/)
 })
 
+test('blob-mode analytics stays quiet under automation and without umami', async ({ page }) => {
+  const umamiHits = []
+  await page.route(/umami\.is/i, (route) => {
+    umamiHits.push(route.request().url())
+    return route.abort()
+  })
+
+  const errors = []
+  page.on('console', (message) => {
+    if (message.type() === 'error') errors.push(message.text())
+  })
+  page.on('pageerror', (error) => {
+    errors.push(error.message)
+  })
+
+  await page.goto('/')
+  await expect(page.locator('.hero')).toBeVisible()
+  // ChromeBlob mounts and runs trackBlobMode; under Playwright that must be a no-op.
+  await expect(page.locator('.hero canvas')).toBeVisible()
+
+  // Non-production (local Playwright) must not inject the Umami script.
+  await expect(page.locator('script[src*="umami"]')).toHaveCount(0)
+  await expect(page.locator('script[data-website-id]')).toHaveCount(0)
+
+  const state = await page.evaluate(() => ({
+    webdriver: navigator.webdriver === true,
+    umamiDefined: typeof window.umami !== 'undefined',
+  }))
+  expect(state.webdriver).toBe(true)
+  expect(state.umamiDefined).toBe(false)
+
+  // Same call shape as production tracking: missing umami must not throw.
+  await page.evaluate(() => {
+    const track = window.umami && window.umami.track
+    if (typeof track === 'function') {
+      track.call(window.umami, 'blob-mode', { mode: 'webgl' })
+    }
+  })
+
+  expect(umamiHits).toEqual([])
+  expect(errors).toEqual([])
+})
+
 test('homepage hero shows a chrome blob canvas without console errors', async ({ page }) => {
   const errors = []
   page.on('console', (message) => {

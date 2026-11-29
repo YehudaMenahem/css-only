@@ -27,6 +27,14 @@ Separation is kept at the package level (each has its own `package.json`, and th
 
 ---
 
+## Temporary blob-mode analytics: Umami Cloud Hobby · Tool ✅
+
+Issue #45. We need the share of homepage visitors who get each ChromeBlob mode (`webgl`, `reduced-motion`, `no-webgl`) without cookies, personal data, a paid plan, or a new npm dependency. Vercel Web Analytics custom events are Pro-only on Hobby; Umami Cloud Hobby (EU region) is free, cookie-less, and supports one custom event with a `mode` property.
+
+**How:** Load `cloud.umami.is/script.js` on the home page only (`next/script`, `afterInteractive`), with `data-auto-track="false"` (no automatic pageviews) and `data-domains="css-only-two.vercel.app"`. After the same cheap probes ChromeBlob uses, send `umami.track('blob-mode', { mode })` once (module-level guard; skip `navigator.webdriver` and non-production). This is temporary: remove the `<Script>` from `apps/site/src/app/page.jsx`, delete `apps/site/src/components/trackBlobMode.js`, drop the `trackBlobMode` call from `ChromeBlob.jsx`, remove the Playwright coverage for it, and delete this entry (or mark it superseded).
+
+---
+
 ## Modal performance: single backdrop blur · Core ✅
 
 Issue #14. The Modal felt slow. Measurements showed no long tasks (no JS cost); the cost was CSS rendering: a double blur (panel + ::backdrop) and a 200ms close.
