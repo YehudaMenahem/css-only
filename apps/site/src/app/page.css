@@ -176,18 +176,19 @@
   }
 
   /*
-   * Rotated band (no clip-path). Stripe edges stay axis-aligned in the
-   * element; the band is rotated so transform AA can smooth them.
-   * ~1.5px soft gaps between stops avoid hard stair-steps.
+   * Classic hazard tape: solid filled band, 45° stripes relative to the
+   * band (then the band itself is rotated onto the corner). Stop length X
+   * is tuned for ~3–4 yellow and ~3–4 black parallelograms along the ribbon
+   * (45° projection). 0.5px soft stops reduce stair-stepping.
    */
   .feature-caution {
     position: absolute;
-    inset-block-start: 1.1rem;
-    inset-inline-end: -0.95rem;
-    width: 5.25rem;
-    height: 0.55rem;
+    inset-block-start: 1rem;
+    inset-inline-end: -1.15rem;
+    width: 6.25rem;
+    height: 0.8125rem;
     transform: rotate(40deg);
-    background: repeating-linear-gradient(90deg, #facc15 0 2.5px, #111 4px 6.5px);
+    background: repeating-linear-gradient(45deg, #fc0 0 16.5px, #222 17px 33.5px);
     pointer-events: none;
   }
 
