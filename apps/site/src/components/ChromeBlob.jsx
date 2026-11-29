@@ -5,6 +5,7 @@
 /* global window, document, requestAnimationFrame, cancelAnimationFrame, IntersectionObserver, ResizeObserver */
 
 import { useEffect, useRef, useState } from 'react';
+import { trackBlobMode } from './trackBlobMode';
 
 /**
  * ChromeBlob
@@ -55,6 +56,16 @@ export default function ChromeBlob({
   const canvasRef = useRef(null);
   // Know before the first paint when WebGL is missing, so we never mount a canvas that we tear down.
   const [failed, setFailed] = useState(() => !canUseWebgl());
+
+  // Fire once the mode is known (same probes as rendering). Do not wait for idle / IntersectionObserver.
+  useEffect(() => {
+    const mode = failed
+      ? 'no-webgl'
+      : window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        ? 'reduced-motion'
+        : 'webgl';
+    trackBlobMode(mode);
+  }, [failed]);
 
   useEffect(() => {
     const canvas = canvasRef.current;

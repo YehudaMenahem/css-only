@@ -1,7 +1,10 @@
+import Script from 'next/script'
 import { Modal } from 'css-only-kit'
 import 'css-only-kit/Modal.css'
 import HeroBlob from '@/components/HeroBlob'
 import './page.css'
+
+const isProduction = process.env.VERCEL_ENV === 'production'
 
 /**
  * Home page component
@@ -61,6 +64,15 @@ export default function HomePage() {
 
   return (
     <>
+      {isProduction ? (
+        <Script
+          src="https://cloud.umami.is/script.js"
+          strategy="afterInteractive"
+          data-website-id="54a51612-5b48-4234-80f9-70dcfdc22e97"
+          data-auto-track="false"
+          data-domains="css-only-two.vercel.app"
+        />
+      ) : null}
       <section className="hero section">
         <div className="container">
           <div className="hero-content content-narrow">
