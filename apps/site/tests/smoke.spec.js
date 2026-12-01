@@ -246,7 +246,6 @@ const unfinishedFeatures = [
   '/features/view-transitions',
   '/features/custom-select',
   '/features/css-carousel',
-  '/features/sibling-functions',
 ]
 
 for (const path of unfinishedFeatures) {
